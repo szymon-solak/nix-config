@@ -1,5 +1,7 @@
-{pkgs, ...}: let
-  go-avahi-cname = with pkgs;
+{ pkgs, ... }:
+let
+  go-avahi-cname =
+    with pkgs;
     buildGoModule rec {
       pname = "go-avahi-cname";
       version = "2.2.5";
@@ -13,7 +15,8 @@
 
       vendorHash = "sha256-X6OnO5Mucj12+CjtOBpy3oH4KOCygb63JjPjyFWk1A8=";
     };
-in {
+in
+{
   environment.systemPackages = with pkgs; [
     nssmdns
     avahi
@@ -23,26 +26,27 @@ in {
   services.avahi = {
     nssmdns4 = true;
     enable = true;
-    ipv4 = true;
-    ipv6 = false;
-    publish = {
-      enable = true;
-      addresses = true;
-      workstation = true;
-      # This is needed avoid avahi throwing 'Not permitted' while
-      # registering new entries (like subdomains by go-avahi-cname)
-      userServices = true;
+
+    settings = {
+      publish = {
+        disable-publishing = false;
+        publish-addresses = true;
+        publish-workstation = true;
+        # This is needed avoid avahi throwing 'Not permitted' while
+        # registering new entries (like subdomains by go-avahi-cname)
+        disable-user-service-publishing = false;
+      };
     };
   };
 
   systemd.services.avahi-cname = {
     description = "Avahi CNAME Publisher";
-    wantedBy = ["multi-user.target"];
+    wantedBy = [ "multi-user.target" ];
     after = [
       "network.target"
       "avahi-daemon.service"
     ];
-    requires = ["avahi-daemon.service"];
+    requires = [ "avahi-daemon.service" ];
 
     serviceConfig = {
       Type = "simple";

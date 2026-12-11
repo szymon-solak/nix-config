@@ -19,7 +19,6 @@
 
   services.home-assistant = {
     enable = true;
-    openFirewall = true;
 
     extraPackages = p: [
       p.psycopg2
@@ -65,14 +64,14 @@
 
     customComponents = [
       pkgs.home-assistant-custom-components.adaptive_lighting
-      (pkgs.callPackage ./components/roborock-custom-map.nix {})
+			pkgs.home-assistant-custom-components.roborock_custom_map
       pkgs.home-assistant-custom-components.xiaomi_home
     ];
 
     customLovelaceModules = [
       pkgs.home-assistant-custom-lovelace-modules.hourly-weather
-      (pkgs.callPackage ./lovelace-modules/lovelace-vacuum-mop-card.nix {})
-      (pkgs.callPackage ./lovelace-modules/lovelace-horizon-card.nix {})
+			pkgs.home-assistant-custom-lovelace-modules.xiaomi-vacuum-map-card
+			pkgs.home-assistant-custom-lovelace-modules.horizon-card
     ];
   };
 

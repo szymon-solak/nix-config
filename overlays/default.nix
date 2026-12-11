@@ -23,8 +23,17 @@
 in {
   nixpkgs.overlays = [
     (final: prev: {
+      # Temporary workaround for immich-ml
+      python3 = prev.python3.override {
+        packageOverrides = pyFinal: pyPrev: {
+          pillow-jxl-plugin = pyPrev.pillow-jxl-plugin.overridePythonAttrs (old: {
+            doCheck = false;
+          });
+        };
+      };
+
       firefox =
-        if pkgs.stdenv.isDarwin
+        if pkgs.stdenv.hostPlatform.isDarwin
         then macos-firefox
         else linux-firefox;
 
@@ -36,7 +45,6 @@ in {
       home-assistant = unstable.home-assistant;
       home-assistant-custom-components = unstable.home-assistant-custom-components;
       home-assistant-custom-lovelace-modules = unstable.home-assistant-custom-lovelace-modules;
-      # python-matter-server = unstable.python-matter-server;
       rtk = unstable.rtk;
       gimp = unstable.gimp;
       matterjs-server = unstable.matterjs-server;

@@ -7,29 +7,29 @@
         triggers = [
           {
             trigger = "state";
-            entity_id = ["input_button.clean_litterboxes"];
+            entity_id = [ "input_button.clean_litterboxes" ];
           }
         ];
-        conditions = [];
+        conditions = [ ];
         actions = [
           {
             action = "vacuum.send_command";
-            metadata = {};
+            metadata = { };
             data = {
               command = "app_zoned_clean";
               params = [
                 [
-                  18200
-                  25667
-                  19465
-                  26652
+                  27831
+                  25934
+                  28502
+                  26806
                   1
                 ]
                 [
-                  23208
-                  27306
-                  24473
-                  28290
+                  23164
+                  24209
+                  23678
+                  24924
                   1
                 ]
               ];

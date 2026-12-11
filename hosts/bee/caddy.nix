@@ -12,7 +12,6 @@ in {
       extraDomainNames = ["*.pszczola.party"];
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      dnsPropagationCheck = true;
       environmentFile = config.age.secrets.cf.path;
     };
   };
@@ -37,7 +36,7 @@ in {
     '';
 
     virtualHosts."home.bee.local".extraConfig = ''
-      reverse_proxy http://localhost:${toString config.services.home-assistant.config.http.server_port}
+      reverse_proxy http://localhost:8123
     '';
 
     virtualHosts."dns.bee.local".extraConfig = ''
@@ -81,7 +80,7 @@ in {
     '';
 
     virtualHosts."home.pszczola.party".extraConfig = ''
-      reverse_proxy http://localhost:${toString config.services.home-assistant.config.http.server_port}
+      reverse_proxy http://localhost:8123
 
       tls ${certs}/cert.pem ${certs}/key.pem {
       	protocols tls1.3

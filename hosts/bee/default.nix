@@ -12,7 +12,6 @@
     ../modules/mdns.nix
     ../modules/bluetooth.nix
     ../modules/matter-waker.nix
-    ../modules/matterjs-server.nix
     ./network-share.nix
     ./caddy.nix
     ./monitoring.nix
@@ -33,6 +32,7 @@
         builtins.elem (lib.getName pkg) [
           "intel-ocl"
           "XiaoMi/xiaomi_home"
+					"soloist"
         ];
       permittedInsecurePackages = [ ];
     };
