@@ -11,8 +11,9 @@
     ./modules/zsh.nix
     ./modules/kitty.nix
     ./modules/nvim
+    ./modules/llms
     # ./modules/darwin-application-activation.nix
-    ./modules/zed.nix
+    # ./modules/zed.nix
   ];
 
   programs.home-manager.enable = true;
@@ -24,14 +25,15 @@
     pkgs.coreutils
     pkgs.gcc
     pkgs.python3
-    pkgs.obsidian
+    # pkgs.obsidian
     pkgs.lazydocker
     pkgs.awscli2
     # pkgs.terraform
     # pkgs.terragrunt
     # pkgs.tart
     # pkgs.ollama
-    pkgs.google-cloud-sdk
+    # pkgs.google-cloud-sdk
+    # pkgs.ngrok
     # pkgs.ngrok
   ];
 }
