@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+	lib,
   ...
 }: {
   imports = [
@@ -26,6 +27,22 @@
     ./modules/llms
     ./modules/shell.nix
   ];
+
+	  nixpkgs = {
+    overlays = [];
+
+    config = {
+      allowUnfreePredicate = pkg:
+        builtins.elem (lib.getName pkg) [
+					"claude-code"
+					"obsidian"
+					"via"
+					"spotify"
+        ];
+      permittedInsecurePackages = [];
+    };
+  };
+
 
   programs.home-manager.enable = true;
   programs.direnv.enable = true;
@@ -87,13 +104,12 @@
     pkgs.temurin-jre-bin
     pkgs.kicad
     # pkgs.arduino-ide
-    pkgs.reaper
     pkgs.nix-output-monitor
     pkgs.qimgv
     pkgs.ntfs3g
     pkgs.android-tools
     pkgs.gimp
     pkgs.spotify
-    pkgs.zotero
+    # pkgs.zotero
   ];
 }

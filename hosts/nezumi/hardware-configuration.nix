@@ -14,7 +14,6 @@
 
   boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
   boot.initrd.kernelModules = [];
-  boot.initrd.verbose = false;
   boot.kernelModules = ["kvm-amd"];
   boot.kernelParams = ["quiet" "udev.log_level=3"];
   boot.kernelPackages = pkgs.linuxPackages_latest;

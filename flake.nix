@@ -27,7 +27,7 @@
     };
 
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v0.4.3";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -91,7 +91,7 @@
           (import ./overlays)
           home-manager.nixosModules.home-manager
           {
-            home-manager.useGlobalPkgs = true;
+            # home-manager.useGlobalPkgs = true;
             home-manager.users.szymon = import ./home-manager/home.nix;
             home-manager.extraSpecialArgs = {inherit inputs;};
             home-manager.backupFileExtension = "bak";

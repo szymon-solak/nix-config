@@ -28,12 +28,10 @@
     config = {
       allowUnfreePredicate = pkg:
         builtins.elem (lib.getName pkg) [
-          "obsidian"
           "terraform"
           "steam"
           "steam-original"
           "steam-run"
-					"spotify"
         ];
       permittedInsecurePackages = [];
     };

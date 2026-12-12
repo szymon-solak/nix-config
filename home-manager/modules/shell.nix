@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   home.packages = [
     pkgs.quickshell
-    pkgs.noctalia-shell
+    pkgs.noctalia
   ];
 
   systemd.user.services.noctalia = {
@@ -19,7 +19,7 @@
     };
 
     Service = {
-      ExecStart = "${pkgs.noctalia-shell}/bin/noctalia-shell";
+      ExecStart = "${pkgs.noctalia}/bin/noctalia";
       Restart = "on-failure";
       RestartSec = 1;
     };

@@ -4,10 +4,7 @@
   inputs,
   ...
 }: let
-  linux-firefox = pkgs.wrapFirefox (pkgs.firefox-unwrapped.override {
-    pipewireSupport = true;
-  }) {};
-
+	linux-firefox = pkgs.firefox-bin;
   macos-firefox = pkgs.callPackage ./pkgs/firefox.nix {};
 
   unstable = import inputs.nixpkgs-unstable {
@@ -39,7 +36,6 @@ in {
 
       # vimPlugins = unstable.vimPlugins;
       lact = unstable.lact;
-      # noctalia-shell = unstable.noctalia-shell;
       winetricks = unstable.winetricks;
 
       home-assistant = unstable.home-assistant;
