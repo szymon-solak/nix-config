@@ -4,7 +4,7 @@
   inputs,
   ...
 }: let
-	linux-firefox = pkgs.firefox-bin;
+  linux-firefox = pkgs.firefox-bin;
   macos-firefox = pkgs.callPackage ./pkgs/firefox.nix {};
 
   unstable = import inputs.nixpkgs-unstable {
