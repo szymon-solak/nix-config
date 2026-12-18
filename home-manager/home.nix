@@ -1,7 +1,7 @@
 {
   pkgs,
   inputs,
-	lib,
+  lib,
   ...
 }: {
   imports = [
@@ -28,21 +28,20 @@
     ./modules/shell.nix
   ];
 
-	  nixpkgs = {
+  nixpkgs = {
     overlays = [];
 
     config = {
       allowUnfreePredicate = pkg:
         builtins.elem (lib.getName pkg) [
-					"claude-code"
-					"obsidian"
-					"via"
-					"spotify"
+          "claude-code"
+          "obsidian"
+          "via"
+          "spotify"
         ];
       permittedInsecurePackages = [];
     };
   };
-
 
   programs.home-manager.enable = true;
   programs.direnv.enable = true;
